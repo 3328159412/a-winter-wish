@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#899298"><title>A Winter Wish · 雪夜来信</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body><main id="world" data-hud="off"><canvas id="scene" tabindex="0" aria-label="互动雪景。拖动或按左右方向键旋转，双指、滚轮或加减键缩放，按空格展开或收拢圣诞树"></canvas>
+<div id="letter-preview" aria-hidden="true" hidden></div>
+<div id="wish-title" aria-hidden="true">
+  <div class="wish-title-rule"><i></i><span>✦</span><i></i></div>
+  <div class="wish-title-en">Merry<br>Christmas</div>
+  <div class="wish-title-cn">愿蛋儿：岁岁平安<span>・</span>年年欢喜</div>
+</div>
+<header id="mast">
+<div id="wordmark">A WINTER WISH<span aria-hidden="true"></span></div>
+<nav id="mast-nav" aria-label="雪夜来信">
+<button id="experience" type="button" aria-current="page" hidden>EXPERIENCE</button>
+<button id="album" type="button" title="相册" hidden>GALLERY</button>
+<button id="wish-open" type="button" title="定制信件 / 上传照片" aria-label="定制信件 / 上传照片" hidden>ATELIER</button>
+<details id="time-control" hidden>
+<summary title="时间光线" aria-label="时间光线"><svg viewBox="0 0 22 22" width="17" height="17" aria-hidden="true"><path d="M17.4 13.5A7 7 0 0 1 8.5 4.6 7.1 7.1 0 1 0 17.4 13.5Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M15.5 4v5m-2.5-2.5h5" fill="none" stroke="currentColor" stroke-width=".8"/></svg></summary>
+<div class="light-pop"><label for="daylight">时间 · <output id="daylight-label" for="daylight">夜晚</output></label><div><span aria-hidden="true">昼</span><input id="daylight" type="range" min="0" max="100" step="1" value="100" aria-valuetext="夜晚"><span aria-hidden="true">夜</span></div></div>
+</details><button id="sound-toggle" type="button" aria-label="声音" aria-pressed="false" title="开启声音" hidden>♪</button><button id="audio-info" type="button" title="声音来源与许可" aria-label="声音来源与许可" hidden>ⓘ</button>
+<button id="fullscreen-toggle" class="fullscreen-control" type="button" aria-label="进入全屏" title="进入全屏" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="expand" d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/><path class="collapse" d="M3 7h4V3m10 4h-4V3m4 10h-4v4M3 13h4v4"/></svg></button>
+</nav>
+</header>
+<p id="fullscreen-status" role="status"></p>
+<div id="loading" role="status">雪正慢慢落下…</div>
+<section id="failure" hidden aria-label="雪夜来信 · 阅读版">
+<div class="fallback-heading"><span>A WINTER WISH</span><p role="status">当前浏览器无法显示 3D 雪景，可以在这里读信。</p></div>
+<div id="fallback-letter"></div>
+<div class="fallback-actions"><button id="fallback-gallery" type="button" hidden>查看随信照片</button><button id="retry" type="button">重试雪景</button></div>
+</section>
+<button id="bell-pull" type="button" hidden aria-label="点击右上方木牌，打开雪橇来信"></button>
+<footer id="controls"><p id="hint" aria-live="polite"></p><div class="actions"><button id="mode" class="secondary" type="button">进入雪夜</button><button id="flight-direct" class="primary" type="button" hidden disabled><span>雪橇来信</span><span aria-hidden="true">→</span></button><button id="read" class="primary" type="button" hidden>读完整来信</button><button id="canvas-letter-exit" class="secondary" type="button" hidden>返回圣诞树</button><button id="replay" class="secondary" type="button" hidden>再看一遍</button></div></footer>
+<nav id="orbit-actions" class="scene-actions" hidden aria-label="照片操作"><button id="random-photo" type="button" hidden>随机抓一张</button></nav>
+<nav id="letter-actions" class="scene-actions" hidden aria-label="来信操作"><button id="skip-wipe" type="button">直接读信</button><button id="return-tree" type="button">返回圣诞树</button></nav>
+<dialog id="accessible-letter" aria-label="完整来信"><div class="book-top"><span>A WINTER WISH</span><button id="close-letter" aria-label="关闭来信">×</button></div><article id="letter-copy" tabindex="0" aria-label="来信正文"><h1 id="letter-title"></h1><p id="letter-recipient"></p><p id="letter-body"></p><p id="letter-signature"></p></article><div class="letter-footer"><button id="letter-return-tree" type="button">返回圣诞树</button></div></dialog>
+<dialog id="audio-credits" aria-labelledby="audio-credits-title"><div class="book-top"><h2 id="audio-credits-title">声音来源与许可</h2><button id="close-audio-credits" aria-label="关闭声音来源与许可">×</button></div><ul id="audio-credit-list"></ul></dialog>
+<dialog id="book" aria-label="冬日相册"><div class="book-top"><span>THE WINTER GALLERY</span><button id="close" aria-label="关闭相册">×</button></div><figure><img id="print" alt=""><figcaption><h2 id="caption"></h2><small id="index"></small><p id="photo-blessing" hidden></p></figcaption></figure><div class="book-bottom"><button id="prev" aria-label="上一张">‹</button><button id="next" aria-label="下一张">›</button></div></dialog>
+</main>
+<dialog id="welcome" aria-label="圣诞礼物">
+<div class="gift-stage">
+<button id="open-envelope" type="button" aria-label="打开礼物盒 · 开启音乐">
+<span class="gift-box" aria-hidden="true">
+<span class="gift-glow"></span>
+<span class="gift-bow"><i></i><i></i><b></b></span>
+<span class="gift-lid"><i class="gift-lid-ribbon"></i></span>
+<span class="gift-body"><i class="gift-ribbon-v"></i><i class="gift-ribbon-h"></i></span>
+</span>
+</button>
+<p class="gift-caption">荷包蛋姐姐，圣诞快乐</p>
+</div>
+<span class="envelope-flakes" aria-hidden="true"></span>
+</dialog>
+<!-- WISH_PAYLOAD --><script type="application/json" id="wish-data">{"mode":"creator","photos":[]}</script>
+<script defer src="./personalize.js"></script><script type="module" src="./app.js"></script>
+</body></html>
